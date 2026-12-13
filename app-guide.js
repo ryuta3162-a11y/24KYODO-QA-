@@ -47,9 +47,9 @@ var APP_REGISTRATION_GUIDE = {
       num: '1',
       title: 'APPログイン設定',
       linkKey: 'memberSearch',
-      linkLabel: 'APPログインはこちらをタップ',
+      linkLabel: 'APPログイン設定へ',
       instructionBox: {
-        lead: 'APP入会時と同じ情報を入力',
+        lead: 'アプリ入会時と同じ情報を入力',
         fields: ['お名前', '生年月日', '電話番号'],
         action: '検索'
       },
@@ -59,14 +59,14 @@ var APP_REGISTRATION_GUIDE = {
     {
       num: '2',
       title: 'アプリアクティベートで登録完了',
-      textHtml: '水色の<span class="guide-cyan-btn">アプリアクティベート</span>をタップしてください',
+      textHtml: '水色の<span class="guide-cyan-btn">アプリアクティベート</span>をタップ',
       cardStyle: true,
       image: 'images/app-guide/08-app-link-qr.webp'
     },
     {
       num: '3',
-      title: 'トップ画面へ',
-      text: 'JOYFITアプリが起動しトップ画面へ移動します',
+      title: 'トップ画面へ移動',
+      text: 'アプリが起動します',
       closing: '位置情報・カメラの使用を許可してください',
       closingPermission: ['location', 'camera'],
       cardStyle: true,
@@ -86,7 +86,7 @@ var APP_PT_LINE_GUIDE = {
     { duration: '60分', amount: '6,600円' },
     { duration: '90分', amount: '9,900円' }
   ],
-  notice: '友だち追加後メッセージをお願い致します\n※見逃してしまう可能性がある為',
+  notice: '友だち追加後、メッセージをお送りください。\n（友だち追加だけでは気づけない場合があります）',
   trainers: [
     {
       photoSide: 'right',
@@ -128,7 +128,7 @@ var APP_PT_LINE_GUIDE = {
       ]
     }
   ],
-  footnote: 'トレーナーはJOYFIT24経堂スタッフです\n入会後に直接お声がけいただいても大丈夫です'
+  footnote: '入会後、店舗で直接お声がけいただいても大丈夫です。'
 };
 
 var APP_CREDIT_CARD_GUIDE = {
@@ -138,16 +138,15 @@ var APP_CREDIT_CARD_GUIDE = {
       anchorId: 'guide-card-credit',
       title: 'クレジットカード変更について',
       bullets: [
-        '次回請求から適用です'
+        '次回のご請求分から適用されます。'
       ]
     },
     {
       anchorId: 'guide-card-kyukai',
       title: '休会について',
       bullets: [
-        '休会は月額2,000円（税込2,200円）',
-        '1ヶ月から3ヶ月まで選択できます',
-        '最大3ヶ月です'
+        '休会費は月額2,000円（税込2,200円）です。',
+        '休会は1〜3ヶ月（最大3ヶ月）です。'
       ],
       cautionNotice: {
         headline: '休会月に退会することはできません',
@@ -157,7 +156,7 @@ var APP_CREDIT_CARD_GUIDE = {
           { month: '4月', label: '通常会員に復帰', status: '復帰月', statusTone: 'mid' },
           { month: '4月', label: '4月中に退会手続き', status: '退会可能', statusTone: 'yes' }
         ],
-        summary: '最短で退会できるのは4月末日になります'
+        summary: '最短で退会できるのは4月末日です。'
       },
       feeGroups: [
         {
@@ -177,7 +176,7 @@ var APP_CREDIT_CARD_GUIDE = {
           ]
         }
       ],
-      footnote: 'その他のオプションサービスの料金は発生いたしません',
+      footnote: 'その他のオプションサービスの料金は発生しません。',
       feeExample: {
         title: '負担金額の参考例',
         subtitle: '安心サポートVIP＋ヨガマットロッカーを契約中の場合',
@@ -187,14 +186,14 @@ var APP_CREDIT_CARD_GUIDE = {
           { label: 'ヨガマットロッカー（全額）', amount: '1,100円' }
         ],
         total: '3,712円',
-        note: '契約中のオプションにより金額は異なります'
+        note: '契約中のオプションによって金額は異なります。'
       }
     }
   ],
   steps: [
     {
       num: '1',
-      title: 'ホーム画面右上の「サービス」をタップ',
+      title: '右上の「サービス」をタップ',
       image: 'images/app-guide/01-home.webp'
     },
     {
@@ -217,20 +216,20 @@ var APP_CREDIT_CARD_GUIDE = {
 };
 
 var GUIDE_CAMERA_PERMISSION = {
-  closing: '顔写真の撮影時\n必ずカメラの権限を許可してください',
-  closingHtml: '顔写真の撮影時<br>必ず<span class="guide-perm-em">カメラの権限を許可</span>してください',
+  closing: '顔写真の撮影時は、カメラの権限を許可してください。',
+  closingHtml: '顔写真の撮影時は、<span class="guide-perm-em">カメラの権限を許可</span>してください。',
   closingPermission: ['camera']
 };
 
 var APP_CORPORATE_SECTION = {
-  noticeHtml: '<span class="guide-notice-u">12桁のプロモーションコードが必須です</span><br>企業様ごとにコードが異なるため事前にご所属の企業様へお問い合わせください',
+  noticeHtml: '<span class="guide-notice-u">12桁のプロモーションコードが必須です。</span><br>コードは企業ごとに異なります。事前にご所属の企業へお問い合わせください。',
   noticeProminent: true,
   blocks: [
     {
       blockTitle: 'JOYFIT Appインストール',
       actionBanner: {
         linkKey: 'appJoin',
-        label: 'こちらからAPPインストール'
+        label: 'アプリをインストール'
       },
       steps: [
         {
@@ -242,14 +241,14 @@ var APP_CORPORATE_SECTION = {
         {
           num: '2',
           title: 'プロモーションコードを入力',
-          textHtml: 'プロモーションコードを入力して「次へ」をタップ<br>その後は通常入会同様の手順でございます<br>必要事項を入力しご入会ください',
+          textHtml: 'コードを入力して「次へ」をタップ。以降は通常の入会と同じです。',
           closing: GUIDE_CAMERA_PERMISSION.closing,
           closingHtml: GUIDE_CAMERA_PERMISSION.closingHtml,
           closingPermission: GUIDE_CAMERA_PERMISSION.closingPermission,
           afterClosing: {
             panelLink: {
               panel: 'app',
-              label: 'こちらからAPP登録へ進む',
+              label: 'アプリ登録の手順へ',
               bannerStyle: 'action'
             }
           },
@@ -266,9 +265,9 @@ var APP_REJOIN_SECTION = {
     {
       leadPanel: {
         panelStyle: 'unified',
-        introHtml: '<span class="guide-notice-u">過去にJOYFIT会員だった方は</span><br>新規会員として再入会いただきます<br>店舗での再入会手続きは出来かねます',
-        campaignNote: 'キャンペーン内容は随時変更しますので<br>必ず店舗HPでご確認ください',
-        bannerCaption: '上記バナーをタップしてご確認ください',
+        introHtml: '<span class="guide-notice-u">過去にJOYFIT会員だった方</span>は、新規会員として再入会いただきます。<br>店舗での再入会手続きはできかねます。',
+        campaignNote: 'キャンペーン内容は店舗HPでご確認ください。',
+        bannerCaption: 'バナーをタップしてご確認ください',
         linkKey: 'storeHp',
         linkStyle: 'campaign-banner',
         campaignBanner: {
@@ -279,7 +278,7 @@ var APP_REJOIN_SECTION = {
       steps: [
         {
           num: '1',
-          title: 'ホーム画面右上の「サービス」をタップ',
+          title: '右上の「サービス」をタップ',
           image: 'images/app-guide/01-home.webp'
         },
         {
@@ -299,14 +298,14 @@ var APP_REJOIN_SECTION = {
         }
       ],
       afterSteps: {
-        promoNoteHtml: 'プロモーションコードの入力は<br>法人限定のため該当しない場合はスキップしてください',
+        promoNoteHtml: 'プロモーションコードは法人会員様のみ入力します。該当しない場合はスキップしてください。',
         closing: GUIDE_CAMERA_PERMISSION.closing,
         closingHtml: GUIDE_CAMERA_PERMISSION.closingHtml,
         closingPermission: GUIDE_CAMERA_PERMISSION.closingPermission
       },
       icCardPanel: {
         title: '会員証（ICカード）について',
-        bodyHtml: '前の会員証をお持ちの方は再登録いたします<span class="guide-iccard-free">『無料』</span><br><br>捨ててしまった方も再発行が可能です<br>再発行1,000円（税込1,100円）<br><br>詳細は店舗スタッフにお声がけください'
+        bodyHtml: '以前の会員証をお持ちの方は<span class="guide-iccard-free">無料</span>で再登録できます。<br>お持ちでない場合の再発行は1,000円（税込1,100円）です。<br>詳しくは店舗スタッフへお尋ねください。'
       }
     }
   ]
@@ -317,7 +316,7 @@ var APP_OPTION_GUIDE = {
   steps: [
     {
       num: '1',
-      title: 'ホーム画面右上の「サービス」をタップ',
+      title: '右上の「サービス」をタップ',
       image: 'images/app-guide/01-home.webp'
     },
     {
@@ -341,7 +340,7 @@ var APP_OPTION_GUIDE = {
     {
       anchorId: 'guide-option-cancel',
       title: 'オプションの解約について',
-      noteHtml: '各種オプションは当月末解約となります<br>解約後も月末までご利用できます',
+      noteHtml: '解約は当月末付けです。月末までご利用いただけます。'
     }
   ],
   optionPricing: {
@@ -361,7 +360,7 @@ var APP_OPTION_GUIDE = {
       { label: 'セルフエステ', exTax: '3,000円', incTax: '3,300円', tag: '女性会員様限定', image: 'images/options/self-esthe.webp' },
       { label: 'レンタルタオル', exTax: '1,500円', incTax: '1,650円', image: 'images/options/rental-towel.webp' },
       { label: 'レンタルマット', exTax: '1,000円', incTax: '1,100円', image: 'images/options/rental-mat.webp' },
-      { label: '水素水&プロテイン', exTax: '3,000円', incTax: '3,240円', note: '6杯/1日', image: 'images/options/hydrogen-water.webp' }
+      { label: '水素水&プロテイン', exTax: '3,000円', incTax: '3,240円', note: '1日6杯', image: 'images/options/hydrogen-water.webp' }
     ]
   }
 };
@@ -380,7 +379,7 @@ var APP_CROWD_STATUS_GUIDE = {
     },
     {
       num: '3',
-      title: '「東京23区」の「経堂」の＋をタップ',
+      title: '「東京23区」の「経堂」の「＋」をタップ',
       image: 'images/app-guide/10-crowd-store-search.webp'
     },
     {
@@ -394,31 +393,31 @@ var APP_CROWD_STATUS_GUIDE = {
 var APP_UNPAID_GUIDE = {
   introPanelStyle: 'featured',
   introBullets: [
-    '未納金がある間は施設をご利用いただけません',
-    '月会費を2ヶ月滞納されますと規約退会になります',
-    'APP入金後は再度施設をご利用いただけます'
+    '未納金がある間は、施設をご利用いただけません。',
+    '月会費を2ヶ月滞納されると、規約により退会となります。',
+    'アプリでお支払い後は、再び施設をご利用いただけます。'
   ],
-  cardUpdateNote: '支払い後クレジットカード情報は更新されないため別途再登録が必要です',
+  cardUpdateNote: 'お支払い後もカード情報は更新されません。別途、再登録が必要です。',
   cardUpdateLink: {
     panel: 'card',
     stepId: 'guide-card-step-4',
-    label: 'こちらからクレジットカード変更',
+    label: 'クレジットカード変更の手順',
     bannerStyle: 'action'
   },
   flowchart: 'images/app-guide/12-unpaid-flowchart.webp',
   flowTitle: 'JOYFITアプリお支払い手順',
   flowItems: [
-    { title: 'JOYFIT APPプッシュ通知をタップ' },
-    { title: '表示されている未納バナーをタップ' },
-    { title: 'お支払い内容を確認し「次へ」' },
-    { title: 'カード情報を入力し「確認」で完了' }
+    { title: 'JOYFITアプリのプッシュ通知をタップ' },
+    { title: 'アプリに表示される未納バナーをタップ' },
+    { title: 'お支払い内容を確認し「次へ」をタップ' },
+    { title: 'カード情報を入力し「確認」をタップ' }
   ],
   altPath: {
-    blockTitle: 'プッシュ通知やバナーが見当たらない方は',
+    blockTitle: '通知やバナーが見当たらない場合',
     steps: [
       {
         num: '1',
-        title: 'ホーム画面右上の「サービス」をタップ',
+        title: '右上の「サービス」をタップ',
         image: 'images/app-guide/01-home.webp'
       },
       {
@@ -436,22 +435,21 @@ var APP_UNPAID_GUIDE = {
 };
 
 var APP_CAMPAIGN_APPLY_GUIDE = {
-  notice: '追加特典は新規入会者様限定です\n入会月末までに必ず申請をお願いいたします\n※期間外での特典付与は出来かねます',
+  notice: '追加特典は新規入会者様限定です。\n入会月の月末までに申請してください。\n期間外の付与はできかねます。',
   noticeProminent: true,
   linkKey: 'specialPlan',
-  applyLabel: 'こちらから申請してください'
+  applyLabel: '申請する'
 };
 
 var APP_ONLINE_LESSON_GUIDE = {
   introPanelStyle: 'featured',
   introBullets: [
-    'JOYFITオンラインレッスンはオプション契約とAPP登録が必要です',
-    'アプリ右上「サービス」からOnline Lessonサイトへ進みます'
+    'ご利用にはオプション契約とアプリ登録が必要です。',
   ],
   steps: [
     {
       num: '1',
-      title: 'ホーム画面右上の「サービス」をタップ',
+      title: '右上の「サービス」をタップ',
       image: 'images/app-guide/01-home.webp',
       cardStyle: true
     },
@@ -464,35 +462,35 @@ var APP_ONLINE_LESSON_GUIDE = {
     {
       num: '3',
       title: 'メールアドレス・パスワードでログイン',
-      text: '初回は新規登録から進みます',
+      text: '初回は「新規登録」から',
       image: 'images/app-guide/13-online-lesson-login.webp',
       cardStyle: true
     },
     {
       num: '4',
       title: 'メール内URLにアクセスして登録完了',
-      text: '【JOYFIT Online Lesson】確認メールが届きます',
+      text: '【JOYFIT Online Lesson】から確認メールが届きます',
       image: 'images/app-guide/13-online-lesson-email.webp',
       cardStyle: true
     },
     {
       num: '5',
-      title: 'オンラインレッスン登録完了',
-      text: 'おすすめは「動画レッスン」をタップ',
+      title: 'オンラインレッスンの登録完了',
+      text: '「動画レッスン」がおすすめ',
       image: 'images/app-guide/13-online-lesson-top.webp',
       cardStyle: true
     },
     {
       num: '6',
       title: '好きなジャンルを選択',
-      text: 'ジャンルを選ぶとアーカイブが閲覧可能です',
+      text: 'アーカイブ動画を見られます',
       image: 'images/app-guide/13-online-lesson-genre.webp',
       cardStyle: true
     },
     {
       num: '7',
       title: '「視聴する」をタップ',
-      text: '視聴するをタップしてご覧ください',
+      
       image: 'images/app-guide/13-online-lesson-watch.webp',
       cardStyle: true
     }
@@ -502,9 +500,9 @@ var APP_ONLINE_LESSON_GUIDE = {
 var APP_DOKODEMO_JOY_GUIDE = {
   introPanelStyle: 'featured',
   introBullets: [
-    '全国のJOYFIT系店舗を相互利用できるサービスです',
-    '登録店舗での簡単な手続きが必要です（無料）',
-    'タイム会員・ジムLITE会員は対象外です'
+    '全国のJOYFIT系列店舗を相互利用できます。',
+    '登録店舗での手続き（無料）が必要です。',
+    'タイム会員・ジムLITE会員の方は対象外です。'
   ],
   sections: [
     {
@@ -512,9 +510,9 @@ var APP_DOKODEMO_JOY_GUIDE = {
       flowItems: [
         { title: 'JOYFIT / JOYFIT24同士', detail: '無料' },
         { title: 'JOYFIT YOGAの利用', detail: '税込3,300円/日（女性限定）※YOGA会員同士は無料' },
-        { title: 'JOYFIT+の利用', detail: '原則不可（契約内容は登録店舗へ）' }
+        { title: 'JOYFIT+の利用', detail: '原則不可（登録店舗へご確認ください）' }
       ],
-      note: '一部店舗は利用不可・別途料金あり。事前に店舗へご確認ください'
+      note: '一部の店舗は利用不可、または別途料金がかかります。事前に店舗へご確認ください。'
     },
     {
       title: '有料エリア',
@@ -522,17 +520,17 @@ var APP_DOKODEMO_JOY_GUIDE = {
         { title: '女性専用エリア・ホットスタジオ', detail: '税込550円/日' },
         { title: 'JOYFIT YOGA・特別有料エリア', detail: '税込3,300円/日' }
       ],
-      note: 'ICタッチで都度課金（翌月引き落とし）。対象は「有料エリアOK」表示の施設'
+      note: 'ICタッチで都度課金されます（翌月引き落とし）。対象は「有料エリアOK」と表示された施設です。'
     },
     {
       title: '移籍の条件',
-      lead: '他店利用が多い場合、登録店舗が移籍されることがあります（入会6ヶ月未満は対象外）',
+      lead: '他店舗の利用が多いと、登録店舗が移籍されることがあります（入会6ヶ月未満は対象外）。',
       flowItems: [
-        { title: 'いちばん多い利用が登録店舗以外' },
+        { title: 'いちばん多く利用している店舗が登録店舗以外' },
         { title: 'その他店の利用が月5回以上' },
         { title: 'その他店の利用時間が全体の51%以上' }
       ],
-      note: '3条件すべて該当で移籍対象。あんしんサポート以外のオプションは自動解除'
+      note: '3つすべてに該当すると移籍対象です。あんしんサポート以外のオプションは自動で解除されます。'
     }
   ]
 };
