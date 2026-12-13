@@ -317,11 +317,11 @@
         {
           "title": "About canceling & refunds",
           "bullets": [
-            "Option fees are non-refundable (including if you forget to cancel).",
             "You can cancel in the app up to the last day of the month. After canceling, you can keep using the option until the end of that month; from the following month, there is no charge and you can no longer use it.",
             "Example: if you cancel on December 1, you can use it until the end of December, but not from January.",
             "Options automatically signed up during a campaign also need to be canceled by the deadline if you don't want them."
-          ]
+          ],
+          "highlight": "Option fees are non-refundable (including if you forget to cancel)."
         }
       ],
       "optionPricing": {

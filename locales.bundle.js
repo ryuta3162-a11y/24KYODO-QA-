@@ -319,11 +319,11 @@ window.JOYFIT_LOCALES = {
             {
               "title": "About canceling & refunds",
               "bullets": [
-                "Option fees are non-refundable (including if you forget to cancel).",
                 "You can cancel in the app up to the last day of the month. After canceling, you can keep using the option until the end of that month; from the following month, there is no charge and you can no longer use it.",
                 "Example: if you cancel on December 1, you can use it until the end of December, but not from January.",
                 "Options automatically signed up during a campaign also need to be canceled by the deadline if you don't want them."
-              ]
+              ],
+              "highlight": "Option fees are non-refundable (including if you forget to cancel)."
             }
           ],
           "optionPricing": {
@@ -970,11 +970,11 @@ window.JOYFIT_LOCALES = {
             {
               "title": "해지・환불 안내",
               "bullets": [
-                "옵션 요금은 환불되지 않습니다（해지를 잊은 경우에도 환불 불가）.",
                 "해지는 앱에서 당월 말일까지 신청할 수 있습니다. 해지 후에도 당월 말까지 이용할 수 있으며, 다음 달부터는 요금이 발생하지 않고 이용할 수 없습니다.",
                 "예) 12월 1일에 해지한 경우, 12월 말까지 이용할 수 있으며 1월부터는 이용할 수 없습니다.",
                 "캠페인으로 자동 가입된 옵션도 필요하지 않다면 기한 내에 해지해야 합니다."
-              ]
+              ],
+              "highlight": "옵션 요금은 환불되지 않습니다（해지를 잊은 경우에도 환불 불가）."
             }
           ],
           "optionPricing": {
@@ -1621,11 +1621,11 @@ window.JOYFIT_LOCALES = {
             {
               "title": "关于解约与退款",
               "bullets": [
-                "选项费用不予退还（忘记解约也无法退款）。",
                 "可在 APP 中于当月最后一天之前办理解约。解约后仍可使用至当月月底，次月起无需支付费用，也无法使用。",
                 "例）12月1日解约时，可使用至12月底，1月起无法使用。",
                 "活动期间自动签约的选项，如不需要，也请在期限前解约。"
-              ]
+              ],
+              "highlight": "选项费用不予退还（忘记解约也无法退款）。"
             }
           ],
           "optionPricing": {
@@ -2272,11 +2272,11 @@ window.JOYFIT_LOCALES = {
             {
               "title": "關於解約與退款",
               "bullets": [
-                "選項費用不予退還（忘記解約也無法退款）。",
                 "可於 APP 中在當月最後一天之前辦理解約。解約後仍可使用至當月月底，次月起無需支付費用，也無法使用。",
                 "例）12月1日解約時，可使用至12月底，1月起無法使用。",
                 "活動期間自動簽約的選項，如不需要，也請在期限前解約。"
-              ]
+              ],
+              "highlight": "選項費用不予退還（忘記解約也無法退款）。"
             }
           ],
           "optionPricing": {

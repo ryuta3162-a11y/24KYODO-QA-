@@ -260,6 +260,11 @@
   function renderInfoPanels(parent, panels) {
     (panels || []).forEach(function (info) {
       var c = card('', info.title, 'info');
+      if (info.highlight) {
+        var hb = el('div', 'caution refund-highlight');
+        var hh = el('p', 'caution-head'); hh.insertAdjacentHTML('beforeend', icon('alert')); hh.appendChild(el('span', '', info.highlight)); hb.appendChild(hh);
+        c.appendChild(hb);
+      }
       if (info.bullets) c.appendChild(bulletList(info.bullets));
       if (info.noteHtml) c.appendChild(html('p', 'card-text', info.noteHtml));
       if (info.cautionNotice) {
@@ -469,7 +474,9 @@
     var section = entry.section; var m = sectionMeta(section.id); var g = sectionGuide(section);
     var head = el('header', 'panel-header');
     var tr = el('div', 'panel-title-row');
-    tr.appendChild(iconEl(m.icon || 'info', 'panel-icon'));
+    var pnum = el('span', 'topic-num panel-num', String(flatOrder().findIndex(function (e) { return e.section.id === section.id; }) + 1).padStart(2, '0'));
+    pnum.setAttribute('aria-hidden', 'true');
+    tr.appendChild(pnum);
     tr.appendChild(titled('h2', '', section.title));
     var dt = document.getElementById('detail-title'); dt.innerHTML = ''; dt.appendChild(titled('span', '', section.title));
     head.appendChild(tr);

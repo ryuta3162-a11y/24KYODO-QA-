@@ -533,3 +533,15 @@ body:not([data-lang="ja"]) .topic-title { font-size: 14.5px; }
 .pricing { grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 520px) { .price-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1040px) { .price-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* PC詳細見出し：旧アイコンを一覧と同じ番号バッジ（選択中スタイル）に統一 */
+.panel-num {
+  width: 46px; height: 46px; border-radius: 14px; font-size: 19px;
+  color: #fff; background: linear-gradient(160deg, #34373f 0%, #1f2127 100%);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.08), 0 6px 14px rgba(16,24,40,.20);
+}
+.panel-num::after { background: #ff4d6a; }
+/* #option：返金不可の結論を強調 */
+.refund-highlight { margin: 2px 0 14px; padding: 13px 14px; }
+.refund-highlight .caution-head { align-items: flex-start; font-size: 15.5px; line-height: 1.55; letter-spacing: .01em; }
+.refund-highlight .caution-head svg { flex: none; width: 20px; height: 20px; margin-top: 2px; }

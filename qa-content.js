@@ -93,7 +93,7 @@ var QA_MASTER = {
     {
       id: 'dokodemoJoy',
       number: '11',
-      title: 'どこでもJOY（相互利用）について',
+      title: 'どこでもJOY（相互利用）',
       visualGuide: 'dokodemoJoy',
       items: [],
       links: []
