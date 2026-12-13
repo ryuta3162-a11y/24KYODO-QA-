@@ -40,16 +40,8 @@ var QA_MASTER = {
     {
       id: 'option',
       number: '05',
-      title: 'オプションの追加・解約',
+      title: 'オプションの追加・解約・返金',
       visualGuide: 'optionMenu',
-      items: [],
-      links: []
-    },
-    {
-      id: 'optionRefund',
-      number: '06',
-      title: 'オプションの解約・返金について',
-      visualGuide: 'optionRefund',
       items: [],
       links: []
     },

@@ -45,10 +45,7 @@ window.JOYFIT_LOCALES = {
           "title": "Credit Card Change & Membership Hold"
         },
         "option": {
-          "title": "Adding & Canceling Options"
-        },
-        "optionRefund": {
-          "title": "Canceling Options & Refunds"
+          "title": "Adding, Canceling & Refunds for Options"
         },
         "corporate": {
           "title": "Corporate Membership",
@@ -320,8 +317,13 @@ window.JOYFIT_LOCALES = {
           ],
           "infoPanels": [
             {
-              "title": "About canceling options",
-              "noteHtml": "Options are canceled at the end of the current month.<br>You can continue using them until month-end after canceling."
+              "title": "About canceling & refunds",
+              "bullets": [
+                "Option fees are non-refundable (including if you forget to cancel).",
+                "You can cancel in the app up to the last day of the month. After canceling, you can keep using the option until the end of that month; from the following month, there is no charge and you can no longer use it.",
+                "Example: if you cancel on December 1, you can use it until the end of December, but not from January.",
+                "Options automatically signed up during a campaign also need to be canceled by the deadline if you don't want them."
+              ]
             }
           ],
           "optionPricing": {
@@ -405,9 +407,6 @@ window.JOYFIT_LOCALES = {
                 "note": "6 cups/day"
               }
             ]
-          },
-          "panelLink": {
-            "label": "See cancellation & refund rules"
           }
         },
         "crowd": {
@@ -649,32 +648,6 @@ window.JOYFIT_LOCALES = {
         "cameraPermission": {
           "closing": "When taking your profile photo\nplease be sure to allow camera access",
           "closingHtml": "When taking your profile photo<br>please be sure to <span class=\"guide-perm-em\">allow camera access</span>"
-        },
-        "optionRefund": {
-          "noticeHtml": "<strong>Option fees are generally non-refundable.</strong><br>Forgetting to cancel does not qualify for a refund.",
-          "introBullets": [
-            "You can cancel in the app up to the last day of the month.",
-            "You can keep using the option until the end of that month.",
-            "Options automatically signed up during a campaign also need to be canceled by the deadline if you don't want them."
-          ],
-          "sections": [
-            {
-              "title": "Example: canceling on December 1",
-              "flowItems": [
-                {
-                  "title": "December",
-                  "detail": "You are charged (you can use it until the end of December)"
-                },
-                {
-                  "title": "January onward",
-                  "detail": "No charge (you can no longer use it)"
-                }
-              ]
-            }
-          ],
-          "panelLinkAfter": {
-            "label": "See how to cancel"
-          }
         }
       }
     },
@@ -723,10 +696,7 @@ window.JOYFIT_LOCALES = {
           "title": "신용카드 변경・휴회 방법"
         },
         "option": {
-          "title": "옵션 추가・해지 방법"
-        },
-        "optionRefund": {
-          "title": "옵션 해지・환불 안내"
+          "title": "옵션 추가・해지・환불"
         },
         "corporate": {
           "title": "법인 입회 안내",
@@ -998,8 +968,13 @@ window.JOYFIT_LOCALES = {
           ],
           "infoPanels": [
             {
-              "title": "옵션 해지 안내",
-              "noteHtml": "각 옵션은 당월 말 해지됩니다.<br>해지 후에도 월말까지 이용 가능합니다."
+              "title": "해지・환불 안내",
+              "bullets": [
+                "옵션 요금은 환불되지 않습니다（해지를 잊은 경우에도 환불 불가）.",
+                "해지는 앱에서 당월 말일까지 신청할 수 있습니다. 해지 후에도 당월 말까지 이용할 수 있으며, 다음 달부터는 요금이 발생하지 않고 이용할 수 없습니다.",
+                "예) 12월 1일에 해지한 경우, 12월 말까지 이용할 수 있으며 1월부터는 이용할 수 없습니다.",
+                "캠페인으로 자동 가입된 옵션도 필요하지 않다면 기한 내에 해지해야 합니다."
+              ]
             }
           ],
           "optionPricing": {
@@ -1083,9 +1058,6 @@ window.JOYFIT_LOCALES = {
                 "note": "6잔/1일"
               }
             ]
-          },
-          "panelLink": {
-            "label": "해지・환불 규칙 보기"
           }
         },
         "crowd": {
@@ -1327,32 +1299,6 @@ window.JOYFIT_LOCALES = {
         "cameraPermission": {
           "closing": "얼굴 사진 촬영 시\n반드시 카메라 권한을 허용해 주세요",
           "closingHtml": "얼굴 사진 촬영 시<br>반드시 <span class=\"guide-perm-em\">카메라 권한을 허용</span>해 주세요"
-        },
-        "optionRefund": {
-          "noticeHtml": "<strong>옵션 요금은 원칙적으로 환불되지 않습니다.</strong><br>해지를 잊은 경우에도 환불되지 않습니다.",
-          "introBullets": [
-            "해지는 앱에서 당월 말일까지 신청할 수 있습니다.",
-            "해지 후에도 월말까지 이용하실 수 있습니다.",
-            "캠페인으로 자동 가입된 옵션도 필요하지 않다면 기한 내에 해지해야 합니다."
-          ],
-          "sections": [
-            {
-              "title": "예) 12월 1일에 해지한 경우",
-              "flowItems": [
-                {
-                  "title": "12월",
-                  "detail": "요금이 발생합니다（12월 말까지 이용 가능）"
-                },
-                {
-                  "title": "1월 이후",
-                  "detail": "요금이 발생하지 않습니다（이용 불가）"
-                }
-              ]
-            }
-          ],
-          "panelLinkAfter": {
-            "label": "해지 방법 보기"
-          }
         }
       }
     },
@@ -1401,10 +1347,7 @@ window.JOYFIT_LOCALES = {
           "title": "信用卡变更・休会方法"
         },
         "option": {
-          "title": "选项添加・解约方法"
-        },
-        "optionRefund": {
-          "title": "选项的解约与退款"
+          "title": "选项添加・解约・退款"
         },
         "corporate": {
           "title": "关于法人入会",
@@ -1676,8 +1619,13 @@ window.JOYFIT_LOCALES = {
           ],
           "infoPanels": [
             {
-              "title": "关于选项解约",
-              "noteHtml": "各选项于当月末解约。<br>解约后仍可使用至月末。"
+              "title": "关于解约与退款",
+              "bullets": [
+                "选项费用不予退还（忘记解约也无法退款）。",
+                "可在 APP 中于当月最后一天之前办理解约。解约后仍可使用至当月月底，次月起无需支付费用，也无法使用。",
+                "例）12月1日解约时，可使用至12月底，1月起无法使用。",
+                "活动期间自动签约的选项，如不需要，也请在期限前解约。"
+              ]
             }
           ],
           "optionPricing": {
@@ -1761,9 +1709,6 @@ window.JOYFIT_LOCALES = {
                 "note": "6杯/天"
               }
             ]
-          },
-          "panelLink": {
-            "label": "查看解约与退款规则"
           }
         },
         "crowd": {
@@ -2005,32 +1950,6 @@ window.JOYFIT_LOCALES = {
         "cameraPermission": {
           "closing": "拍摄头像时\n请务必允许相机权限",
           "closingHtml": "拍摄头像时<br>请务必<span class=\"guide-perm-em\">允许相机权限</span>"
-        },
-        "optionRefund": {
-          "noticeHtml": "<strong>选项费用原则上不予退还。</strong><br>忘记解约也无法退款。",
-          "introBullets": [
-            "可在 APP 中于当月最后一天之前办理解约。",
-            "解约后至当月月底仍可使用。",
-            "活动期间自动签约的选项，如不需要，也请在期限前解约。"
-          ],
-          "sections": [
-            {
-              "title": "例）12月1日解约",
-              "flowItems": [
-                {
-                  "title": "12月",
-                  "detail": "需支付费用（可使用至12月底）"
-                },
-                {
-                  "title": "1月起",
-                  "detail": "无需支付费用（无法使用）"
-                }
-              ]
-            }
-          ],
-          "panelLinkAfter": {
-            "label": "查看解约步骤"
-          }
         }
       }
     },
@@ -2079,10 +1998,7 @@ window.JOYFIT_LOCALES = {
           "title": "信用卡變更・休會方法"
         },
         "option": {
-          "title": "選項新增・解約方法"
-        },
-        "optionRefund": {
-          "title": "選項的解約與退款"
+          "title": "選項新增・解約・退款"
         },
         "corporate": {
           "title": "關於法人入會",
@@ -2354,8 +2270,13 @@ window.JOYFIT_LOCALES = {
           ],
           "infoPanels": [
             {
-              "title": "關於選項解約",
-              "noteHtml": "各選項於當月末解約。<br>解約後仍可使用至月末。"
+              "title": "關於解約與退款",
+              "bullets": [
+                "選項費用不予退還（忘記解約也無法退款）。",
+                "可於 APP 中在當月最後一天之前辦理解約。解約後仍可使用至當月月底，次月起無需支付費用，也無法使用。",
+                "例）12月1日解約時，可使用至12月底，1月起無法使用。",
+                "活動期間自動簽約的選項，如不需要，也請在期限前解約。"
+              ]
             }
           ],
           "optionPricing": {
@@ -2439,9 +2360,6 @@ window.JOYFIT_LOCALES = {
                 "note": "6杯/天"
               }
             ]
-          },
-          "panelLink": {
-            "label": "查看解約與退款規則"
           }
         },
         "crowd": {
@@ -2683,32 +2601,6 @@ window.JOYFIT_LOCALES = {
         "cameraPermission": {
           "closing": "拍攝大頭照時\n請務必允許相機權限",
           "closingHtml": "拍攝大頭照時<br>請務必<span class=\"guide-perm-em\">允許相機權限</span>"
-        },
-        "optionRefund": {
-          "noticeHtml": "<strong>選項費用原則上不予退還。</strong><br>忘記解約也無法退款。",
-          "introBullets": [
-            "可於 APP 中在當月最後一天之前辦理解約。",
-            "解約後至當月月底仍可使用。",
-            "活動期間自動簽約的選項，如不需要，也請在期限前解約。"
-          ],
-          "sections": [
-            {
-              "title": "例）12月1日解約",
-              "flowItems": [
-                {
-                  "title": "12月",
-                  "detail": "需支付費用（可使用至12月底）"
-                },
-                {
-                  "title": "1月起",
-                  "detail": "無需支付費用（無法使用）"
-                }
-              ]
-            }
-          ],
-          "panelLinkAfter": {
-            "label": "查看解約步驟"
-          }
         }
       }
     }

@@ -6,7 +6,6 @@ var QA_GUIDE_MAP = {
   APP_PT_LINE_GUIDE: 'ptLine',
   APP_CREDIT_CARD_GUIDE: 'creditCard',
   APP_OPTION_GUIDE: 'option',
-  APP_OPTION_REFUND_GUIDE: 'optionRefund',
   APP_CROWD_STATUS_GUIDE: 'crowd',
   APP_CORPORATE_SECTION: 'corporate',
   APP_REJOIN_SECTION: 'rejoin',

@@ -43,10 +43,7 @@
       "title": "Credit Card Change & Membership Hold"
     },
     "option": {
-      "title": "Adding & Canceling Options"
-    },
-    "optionRefund": {
-      "title": "Canceling Options & Refunds"
+      "title": "Adding, Canceling & Refunds for Options"
     },
     "corporate": {
       "title": "Corporate Membership",
@@ -318,8 +315,13 @@
       ],
       "infoPanels": [
         {
-          "title": "About canceling options",
-          "noteHtml": "Options are canceled at the end of the current month.<br>You can continue using them until month-end after canceling."
+          "title": "About canceling & refunds",
+          "bullets": [
+            "Option fees are non-refundable (including if you forget to cancel).",
+            "You can cancel in the app up to the last day of the month. After canceling, you can keep using the option until the end of that month; from the following month, there is no charge and you can no longer use it.",
+            "Example: if you cancel on December 1, you can use it until the end of December, but not from January.",
+            "Options automatically signed up during a campaign also need to be canceled by the deadline if you don't want them."
+          ]
         }
       ],
       "optionPricing": {
@@ -403,9 +405,6 @@
             "note": "6 cups/day"
           }
         ]
-      },
-      "panelLink": {
-        "label": "See cancellation & refund rules"
       }
     },
     "crowd": {
@@ -647,32 +646,6 @@
     "cameraPermission": {
       "closing": "When taking your profile photo\nplease be sure to allow camera access",
       "closingHtml": "When taking your profile photo<br>please be sure to <span class=\"guide-perm-em\">allow camera access</span>"
-    },
-    "optionRefund": {
-      "noticeHtml": "<strong>Option fees are generally non-refundable.</strong><br>Forgetting to cancel does not qualify for a refund.",
-      "introBullets": [
-        "You can cancel in the app up to the last day of the month.",
-        "You can keep using the option until the end of that month.",
-        "Options automatically signed up during a campaign also need to be canceled by the deadline if you don't want them."
-      ],
-      "sections": [
-        {
-          "title": "Example: canceling on December 1",
-          "flowItems": [
-            {
-              "title": "December",
-              "detail": "You are charged (you can use it until the end of December)"
-            },
-            {
-              "title": "January onward",
-              "detail": "No charge (you can no longer use it)"
-            }
-          ]
-        }
-      ],
-      "panelLinkAfter": {
-        "label": "See how to cancel"
-      }
     }
   }
 }

@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  var GUIDE_VARS = { app: 'APP_REGISTRATION_GUIDE', crowd: 'APP_CROWD_STATUS_GUIDE', pt: 'APP_PT_LINE_GUIDE', card: 'APP_CREDIT_CARD_GUIDE', option: 'APP_OPTION_GUIDE', optionRefund: 'APP_OPTION_REFUND_GUIDE', corporate: 'APP_CORPORATE_SECTION', rejoin: 'APP_REJOIN_SECTION', campaign: 'APP_CAMPAIGN_APPLY_GUIDE', unpaid: 'APP_UNPAID_GUIDE', onlineLesson: 'APP_ONLINE_LESSON_GUIDE', dokodemoJoy: 'APP_DOKODEMO_JOY_GUIDE' };
+  var GUIDE_VARS = { app: 'APP_REGISTRATION_GUIDE', crowd: 'APP_CROWD_STATUS_GUIDE', pt: 'APP_PT_LINE_GUIDE', card: 'APP_CREDIT_CARD_GUIDE', option: 'APP_OPTION_GUIDE', corporate: 'APP_CORPORATE_SECTION', rejoin: 'APP_REJOIN_SECTION', campaign: 'APP_CAMPAIGN_APPLY_GUIDE', unpaid: 'APP_UNPAID_GUIDE', onlineLesson: 'APP_ONLINE_LESSON_GUIDE', dokodemoJoy: 'APP_DOKODEMO_JOY_GUIDE' };
   var META = window.QA_GUIDE_META || { groups: [], sections: {}, routes: {}, ui: { ja: {} }, otherGroupLabel: { ja: 'その他' } };
 
   var ICONS = {
@@ -72,12 +72,13 @@
     var sections = getQASections();
     groupsWrap.innerHTML = '';
     var list = el('ul', 'topic-list');
-    sections.forEach(function (section) {
-      var m = sectionMeta(section.id);
+    sections.forEach(function (section, index) {
       var li = el('li');
       var a = el('a', 'topic-card');
       a.href = '#' + section.id; a.dataset.id = section.id;
-      a.appendChild(iconEl(m.icon || 'info', 'topic-icon'));
+      var num = el('span', 'topic-num', String(index + 1).padStart(2, '0'));
+      num.setAttribute('aria-hidden', 'true');
+      a.appendChild(num);
       a.appendChild(titled('span', 'topic-title', section.title));
       a.insertAdjacentHTML('beforeend', icon('chevron', 'icon topic-chevron'));
       a.addEventListener('click', function (e) { e.preventDefault(); state.fromList = mq.matches && !state.active; openSection(section.id); });
@@ -457,7 +458,6 @@
         parent.appendChild(c);
       });
     }
-    if (g.panelLinkAfter) parent.appendChild(internalLink(g.panelLinkAfter.panel, g.panelLinkAfter.label, null, 'action-link action-link--internal action-link--wide'));
   }
 
   function renderPanel() {

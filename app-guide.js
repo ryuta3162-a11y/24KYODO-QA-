@@ -339,11 +339,15 @@ var APP_OPTION_GUIDE = {
   infoPanels: [
     {
       anchorId: 'guide-option-cancel',
-      title: 'オプションの解約について',
-      noteHtml: '解約は当月末付けです。月末までご利用いただけます。'
+      title: '解約・返金について',
+      bullets: [
+        'オプション料金は返金できません（解約を忘れた場合も返金できません）。',
+        '解約はアプリから、当月末日まで手続きできます。解約後も当月末までご利用いただけ、翌月以降は料金がかからず、ご利用いただけません。',
+        '例）12月1日に解約した場合、12月末までご利用いただけ、1月以降はご利用いただけません。',
+        'キャンペーンで自動契約されたオプションも、不要な場合は期限までに解約が必要です。'
+      ]
     }
   ],
-  panelLink: { panel: 'optionRefund', label: '解約・返金のルールを見る' },
   optionPricing: {
     anchorId: 'guide-option-pricing',
     title: 'オプション料金一覧表',
@@ -366,24 +370,6 @@ var APP_OPTION_GUIDE = {
   }
 };
 
-var APP_OPTION_REFUND_GUIDE = {
-  noticeHtml: '<strong>オプション料金は原則として返金できません。</strong><br>解約を忘れた場合も返金はできません。',
-  introBullets: [
-    '解約はアプリから、当月末日まで手続きできます。',
-    '解約後も月末までご利用いただけます。',
-    'キャンペーンで自動契約されたオプションも、不要な場合は期限までに解約が必要です。'
-  ],
-  sections: [
-    {
-      title: '例）12月1日に解約した場合',
-      flowItems: [
-        { title: '12月', detail: '料金がかかります（12月末までご利用いただけます）' },
-        { title: '1月以降', detail: '料金はかかりません（ご利用いただけません）' }
-      ]
-    }
-  ],
-  panelLinkAfter: { panel: 'option', label: '解約の手順を見る' }
-};
 
 var APP_CROWD_STATUS_GUIDE = {
   steps: [
