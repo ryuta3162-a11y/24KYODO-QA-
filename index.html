@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#c70024">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
-  <meta name="description" content="JOYFIT24経堂の会員向けご利用ガイド。アプリの登録・操作方法や各種お手続きを分かりやすくまとめています。">
-  <title>JOYFIT24経堂 ご利用ガイド</title>
+  <meta name="description" content="JOYFIT24経堂の会員向けQ&amp;A。アプリの使い方や各種お手続きをまとめています。">
+  <title>JOYFIT24経堂Q&amp;A</title>
   <link rel="icon" type="image/png" href="joyfit_logo.png">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -15,37 +15,25 @@
   <a class="skip-link" id="skip-link" href="#guide-content">本文へ移動</a>
   <header class="site-header">
     <div class="header-inner">
-      <div class="header-top">
-        <a class="brand" href="./" id="brand-home">
-          <img class="brand-logo" src="joyfit_logo.png" alt="JOYFIT24" width="96" height="26">
-          <span class="brand-eyebrow" id="hdr-eyebrow">KYODO</span>
-        </a>
-        <div class="lang-switcher" id="lang-switcher">
-          <button class="lang-toggle" id="lang-toggle" type="button" aria-haspopup="listbox" aria-expanded="false">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
-            <span id="lang-current">日本語</span>
-            <svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <div class="lang-menu" id="lang-menu" role="listbox" aria-label="Language">
-            <button type="button" data-lang="ja" role="option">日本語</button>
-            <button type="button" data-lang="en" role="option">English</button>
-            <button type="button" data-lang="zh-CN" role="option">简体中文</button>
-            <button type="button" data-lang="zh-TW" role="option">繁體中文</button>
-            <button type="button" data-lang="ko" role="option">한국어</button>
-          </div>
+      <h1 id="page-title">JOYFIT24経堂Q&amp;A</h1>
+      <div class="lang-switcher" id="lang-switcher">
+        <button class="lang-toggle" id="lang-toggle" type="button" aria-haspopup="listbox" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
+          <span id="lang-current">日本語</span>
+        </button>
+        <div class="lang-menu" id="lang-menu" role="listbox" aria-label="Language">
+          <button type="button" data-lang="ja" role="option">日本語</button>
+          <button type="button" data-lang="en" role="option">English</button>
+          <button type="button" data-lang="zh-CN" role="option">简体中文</button>
+          <button type="button" data-lang="zh-TW" role="option">繁體中文</button>
+          <button type="button" data-lang="ko" role="option">한국어</button>
         </div>
       </div>
-      <h1 id="page-title">ご利用ガイド</h1>
-      <p class="header-lead" id="hdr-lead">アプリの操作や各種お手続きの方法を、項目ごとにまとめています。知りたい項目をお選びください。</p>
     </div>
   </header>
 
   <main class="guide-shell">
-    <nav class="topic-nav" id="topic-nav" aria-labelledby="topic-nav-title">
-      <div class="topic-nav-head">
-        <h2 id="topic-nav-title">項目一覧</h2>
-        <span class="topic-count"><b id="topic-count">11</b><span id="topic-count-label">項目</span></span>
-      </div>
+    <nav class="topic-nav" id="topic-nav" aria-label="Q&amp;A">
       <div id="topic-groups"></div>
     </nav>
 
@@ -53,22 +41,13 @@
       <div class="detail-bar" id="detail-bar">
         <button type="button" class="back-button" id="back-button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
-          <span id="back-label">項目一覧に戻る</span>
+          <span id="back-label">戻る</span>
         </button>
       </div>
       <article id="guide-panel" class="guide-panel" aria-live="polite"></article>
       <nav class="pager" id="pager"></nav>
     </div>
   </main>
-
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <p class="footer-links-title" id="footer-links-title">関連リンク</p>
-      <div class="footer-links" id="footer-links"></div>
-      <img class="footer-logo" src="joyfit_logo.png" alt="JOYFIT" width="120" height="32" loading="lazy">
-      <p class="footer-copy">JOYFIT24 経堂</p>
-    </div>
-  </footer>
 
   <script src="locales.bundle.js"></script>
   <script src="i18n.js"></script>

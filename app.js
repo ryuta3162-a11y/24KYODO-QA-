@@ -64,49 +64,26 @@
   }
 
   /* ---------- groups & order ---------- */
-  function groupedSections() {
-    var sections = getQASections();
-    var byId = {}; sections.forEach(function (s) { byId[s.id] = s; });
-    var used = {};
-    var groups = META.groups.map(function (g) {
-      var items = g.items.filter(function (id) { return byId[id]; }).map(function (id) { used[id] = true; return byId[id]; });
-      return { id: g.id, icon: g.icon, label: loc(g.label), items: items };
-    }).filter(function (g) { return g.items.length; });
-    var rest = sections.filter(function (s) { return !used[s.id]; });
-    if (rest.length) groups.push({ id: 'other', icon: 'info', label: loc(META.otherGroupLabel), items: rest });
-    return groups;
-  }
-  function flatOrder() { var out = []; groupedSections().forEach(function (g) { g.items.forEach(function (s) { out.push({ section: s, group: g }); }); }); return out; }
+  function flatOrder() { return getQASections().map(function (s) { return { section: s }; }); }
   function displayId() { if (state.active) return state.active; var f = flatOrder(); return f.length ? f[0].section.id : null; }
 
   /* ---------- navigation ---------- */
   function renderNav() {
-    var groups = groupedSections(); var total = 0;
+    var sections = getQASections();
     groupsWrap.innerHTML = '';
-    groups.forEach(function (g) {
-      var box = el('section', 'topic-group');
-      var head = el('h3', 'topic-group-title');
-      head.appendChild(el('span', '', g.label));
-      box.appendChild(head);
-      var list = el('ul', 'topic-list');
-      g.items.forEach(function (section) {
-        total++;
-        var m = sectionMeta(section.id);
-        var li = el('li');
-        var a = el('a', 'topic-card');
-        a.href = '#' + section.id; a.dataset.id = section.id;
-        a.appendChild(iconEl(m.icon || 'info', 'topic-icon'));
-        var body = el('span', 'topic-body');
-        body.appendChild(el('span', 'topic-title', section.title));
-        if (m.summary) body.appendChild(el('span', 'topic-sub', loc(m.summary)));
-        a.appendChild(body);
-        a.insertAdjacentHTML('beforeend', icon('chevron', 'icon topic-chevron'));
-        a.addEventListener('click', function (e) { e.preventDefault(); state.fromList = mq.matches && !state.active; openSection(section.id); });
-        li.appendChild(a); list.appendChild(li);
-      });
-      box.appendChild(list); groupsWrap.appendChild(box);
+    var list = el('ul', 'topic-list');
+    sections.forEach(function (section) {
+      var m = sectionMeta(section.id);
+      var li = el('li');
+      var a = el('a', 'topic-card');
+      a.href = '#' + section.id; a.dataset.id = section.id;
+      a.appendChild(iconEl(m.icon || 'info', 'topic-icon'));
+      a.appendChild(el('span', 'topic-title', section.title));
+      a.insertAdjacentHTML('beforeend', icon('chevron', 'icon topic-chevron'));
+      a.addEventListener('click', function (e) { e.preventDefault(); state.fromList = mq.matches && !state.active; openSection(section.id); });
+      li.appendChild(a); list.appendChild(li);
     });
-    document.getElementById('topic-count').textContent = total;
+    groupsWrap.appendChild(list);
   }
   function renderNavState() {
     var id = displayId();
@@ -177,10 +154,7 @@
   function renderSteps(parent, steps, title) {
     if (!steps || !steps.length) return;
     var wrap = el('section', 'steps-block reveal');
-    var titleRow = el('div', 'block-title');
-    titleRow.appendChild(el('h3', '', title || ui('steps')));
-    titleRow.appendChild(el('span', 'block-badge', steps.length + ' STEP'));
-    wrap.appendChild(titleRow);
+    if (title) { var titleRow = el('div', 'block-title'); titleRow.appendChild(el('h3', '', title)); wrap.appendChild(titleRow); }
     var carousel = el('div', 'step-carousel');
     carousel.setAttribute('aria-roledescription', 'carousel');
     var topbar = el('div', 'step-topbar');
@@ -274,25 +248,10 @@
   }
   function bulletList(items, cls) { var ul = el('ul', cls || 'bullets'); (items || []).forEach(function (x) { ul.appendChild(el('li', '', x)); }); return ul; }
 
-  function renderPoints(parent, section, g) {
-    var m = sectionMeta(section.id);
-    var pts = [];
-    if (m.useIntro && g && g.introBullets) pts = pts.concat(g.introBullets);
-    if (m.points) pts = pts.concat(loc(m.points) || []);
-    if (!pts.length) return;
-    var box = el('section', 'points-card');
-    var h = el('h3', 'points-title'); h.insertAdjacentHTML('beforeend', icon('check')); h.appendChild(el('span', '', ui('points')));
-    box.appendChild(h);
-    var ul = el('ul', 'points-list');
-    pts.forEach(function (p) { ul.appendChild(el('li', '', p)); });
-    box.appendChild(ul);
-    parent.appendChild(box);
-  }
   function renderRoute(parent, section) {
     var m = sectionMeta(section.id); if (!m.route || !META.routes[m.route]) return;
     var r = META.routes[m.route];
     var box = el('section', 'route-card reveal');
-    box.appendChild(el('p', 'route-label', ui('route')));
     var path = el('ol', 'route-path');
     (loc(r.path) || []).forEach(function (p) { path.appendChild(el('li', '', p)); });
     box.appendChild(path);
@@ -462,12 +421,11 @@
 
   function renderGuide(parent, section, g) {
     if (!g) return;
-    var m = sectionMeta(section.id);
-    if (!m.skipNotice) {
+    if (true) {
       if (g.noticeHtml) notice(parent, g.noticeHtml, true, 'alert');
       else if (g.notice && section.id !== 'pt') notice(parent, g.notice, false, 'alert');
     }
-    if (g.introBullets && !m.useIntro) { var lc = card('lead-card'); lc.appendChild(bulletList(g.introBullets)); parent.appendChild(lc); }
+    if (g.introBullets) { var lc = card('lead-card'); lc.appendChild(bulletList(g.introBullets)); parent.appendChild(lc); }
     if (section.id === 'pt') { renderPt(parent, g); return; }
     if (g.linkKey) { var apply = externalLink(g.linkKey, g.applyLabel, 'action-link action-link--wide'); if (apply) parent.appendChild(apply); }
     renderInfoPanels(parent, g.infoPanels);
@@ -510,14 +468,11 @@
     if (!entry) return;
     var section = entry.section; var m = sectionMeta(section.id); var g = sectionGuide(section);
     var head = el('header', 'panel-header');
-    var eyebrow = el('p', 'panel-eyebrow'); eyebrow.appendChild(el('span', '', entry.group.label)); head.appendChild(eyebrow);
     var tr = el('div', 'panel-title-row');
     tr.appendChild(iconEl(m.icon || 'info', 'panel-icon'));
     tr.appendChild(el('h2', '', section.title));
     head.appendChild(tr);
-    if (m.summary) head.appendChild(el('p', 'panel-summary', loc(m.summary)));
     panel.appendChild(head);
-    renderPoints(panel, section, g);
     renderRoute(panel, section);
     renderGuide(panel, section, g);
     if (section.items && section.items.length) {
@@ -559,11 +514,6 @@
     pager.appendChild(back);
   }
 
-  function renderFooter() {
-    var wrap = document.getElementById('footer-links'); wrap.innerHTML = '';
-    [['storeHp', ui('storeHp')], ['specialPlan', ui('specialPlan')]].forEach(function (x) { var a = externalLink(x[0], x[1], 'footer-link'); if (a) wrap.appendChild(a); });
-  }
-
   function setupMotion() {
     if (revealObserver) revealObserver.disconnect();
     var nodes = panel.querySelectorAll('.reveal'); if (!nodes.length) return;
@@ -574,18 +524,14 @@
   }
 
   function applyCopy() {
-    document.getElementById('page-title').textContent = ui('title');
-    document.getElementById('hdr-lead').textContent = ui('lead');
-    document.getElementById('hdr-eyebrow').textContent = ui('eyebrow');
-    document.getElementById('topic-nav-title').textContent = ui('topics');
-    document.getElementById('topic-count-label').textContent = ui('items');
+    var t = ui('title');
+    document.getElementById('page-title').textContent = t;
     document.getElementById('back-label').textContent = ui('back');
     document.getElementById('skip-link').textContent = ui('skip');
-    document.getElementById('footer-links-title').textContent = ui('links');
-    if (lang() === 'ja') document.title = 'JOYFIT24経堂 ご利用ガイド';
+    document.title = t;
   }
 
-  function renderAll() { applyCopy(); renderNav(); renderFooter(); route(false); }
+  function renderAll() { applyCopy(); renderNav(); route(false); }
 
   function init() {
     renderAll();
