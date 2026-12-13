@@ -46,6 +46,14 @@ var QA_MASTER = {
       links: []
     },
     {
+      id: 'optionRefund',
+      number: '06',
+      title: 'オプションの解約・返金について',
+      visualGuide: 'optionRefund',
+      items: [],
+      links: []
+    },
+    {
       id: 'corporate',
       number: '06',
       title: '法人入会について',

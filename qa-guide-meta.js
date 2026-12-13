@@ -9,6 +9,7 @@ var QA_GUIDE_META = {
     pt: { icon: 'dumbbell' },
     card: { icon: 'card', route: 'various' },
     option: { icon: 'plus', route: 'appOnly' },
+    optionRefund: { icon: 'shield' },
     corporate: { icon: 'building' },
     rejoin: { icon: 'refresh' },
     campaign: { icon: 'gift' },

@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  var GUIDE_VARS = { app: 'APP_REGISTRATION_GUIDE', crowd: 'APP_CROWD_STATUS_GUIDE', pt: 'APP_PT_LINE_GUIDE', card: 'APP_CREDIT_CARD_GUIDE', option: 'APP_OPTION_GUIDE', corporate: 'APP_CORPORATE_SECTION', rejoin: 'APP_REJOIN_SECTION', campaign: 'APP_CAMPAIGN_APPLY_GUIDE', unpaid: 'APP_UNPAID_GUIDE', onlineLesson: 'APP_ONLINE_LESSON_GUIDE', dokodemoJoy: 'APP_DOKODEMO_JOY_GUIDE' };
+  var GUIDE_VARS = { app: 'APP_REGISTRATION_GUIDE', crowd: 'APP_CROWD_STATUS_GUIDE', pt: 'APP_PT_LINE_GUIDE', card: 'APP_CREDIT_CARD_GUIDE', option: 'APP_OPTION_GUIDE', optionRefund: 'APP_OPTION_REFUND_GUIDE', corporate: 'APP_CORPORATE_SECTION', rejoin: 'APP_REJOIN_SECTION', campaign: 'APP_CAMPAIGN_APPLY_GUIDE', unpaid: 'APP_UNPAID_GUIDE', onlineLesson: 'APP_ONLINE_LESSON_GUIDE', dokodemoJoy: 'APP_DOKODEMO_JOY_GUIDE' };
   var META = window.QA_GUIDE_META || { groups: [], sections: {}, routes: {}, ui: { ja: {} }, otherGroupLabel: { ja: 'その他' } };
 
   var ICONS = {
@@ -29,7 +29,6 @@
   var state = { active: null, fromList: false, pendingStepId: null };
   var groupsWrap = document.getElementById('topic-groups');
   var panel = document.getElementById('guide-panel');
-  var pager = document.getElementById('pager');
   var mq = window.matchMedia('(max-width: 860px)');
   var revealObserver = null;
 
@@ -115,7 +114,7 @@
     state.active = valid ? hash : null;
     document.body.classList.toggle('view-detail', !!state.active);
     document.body.classList.toggle('view-list', !state.active);
-    renderNavState(); renderPanel(); renderPager();
+    renderNavState(); renderPanel();
     if (scroll !== false && state.active && state.active !== prev) scrollToContent();
   }
   function scrollToContent() {
@@ -146,9 +145,6 @@
       perm.appendChild(pb); head.appendChild(perm);
     }
     if (step.linkKey) { var link = externalLink(step.linkKey, step.linkLabel, 'action-link action-link--sm'); if (link) head.appendChild(link); }
-    if (step.afterClosing && step.afterClosing.panelLink) {
-      var pl = step.afterClosing.panelLink; head.appendChild(internalLink(pl.panel, pl.label, null, 'text-link'));
-    }
   }
 
   function renderSteps(parent, steps, title) {
@@ -199,6 +195,7 @@
     controls.appendChild(prevBtn); controls.appendChild(dots); controls.appendChild(nextBtn);
     carousel.appendChild(controls);
     wrap.appendChild(carousel);
+    steps.forEach(function (st) { if (st.afterClosing && st.afterClosing.panelLink) { var pl = st.afterClosing.panelLink; var lk = internalLink(pl.panel, pl.label, null, 'action-link action-link--sm action-link--internal action-link--center'); wrap.appendChild(lk); } });
     parent.appendChild(wrap);
 
     var active = 0, preloadTimer = 0;
@@ -447,6 +444,7 @@
     }
     renderSteps(parent, g.registrationSteps || g.steps);
     if (g.altPath) renderSteps(parent, g.altPath.steps, g.altPath.blockTitle);
+    if (g.panelLink) parent.appendChild(internalLink(g.panelLink.panel, g.panelLink.label, null, 'action-link action-link--internal action-link--wide'));
     renderPricing(parent, g.optionPricing);
     if (g.sections) {
       g.sections.forEach(function (sec) {
@@ -459,6 +457,7 @@
         parent.appendChild(c);
       });
     }
+    if (g.panelLinkAfter) parent.appendChild(internalLink(g.panelLinkAfter.panel, g.panelLinkAfter.label, null, 'action-link action-link--internal action-link--wide'));
   }
 
   function renderPanel() {
@@ -491,29 +490,6 @@
     }
     state.pendingStepId = null;
     requestAnimationFrame(setupMotion);
-  }
-
-  function renderPager() {
-    pager.innerHTML = '';
-    var list = flatOrder(); var id = displayId();
-    var i = list.findIndex(function (e) { return e.section.id === id; });
-    if (i < 0) return;
-    var row = el('div', 'pager-row');
-    function make(entry, dir) {
-      if (!entry) { row.appendChild(el('span', 'pager-spacer')); return; }
-      var a = el('a', 'pager-link pager-link--' + dir); a.href = '#' + entry.section.id;
-      if (dir === 'prev') a.insertAdjacentHTML('beforeend', icon('back'));
-      var b = el('span', 'pager-body'); b.appendChild(el('small', '', ui(dir === 'prev' ? 'prevTopic' : 'nextTopic'))); b.appendChild(titled('span', '', entry.section.title)); a.appendChild(b);
-      if (dir === 'next') a.insertAdjacentHTML('beforeend', icon('chevron'));
-      a.addEventListener('click', function (e) { e.preventDefault(); openSection(entry.section.id); });
-      row.appendChild(a);
-    }
-    make(list[i - 1], 'prev'); make(list[i + 1], 'next');
-    pager.appendChild(row);
-    var back = el('button', 'pager-back'); back.type = 'button';
-    back.insertAdjacentHTML('beforeend', icon('back')); back.appendChild(el('span', '', ui('back')));
-    back.addEventListener('click', backToList);
-    pager.appendChild(back);
   }
 
   function setupMotion() {

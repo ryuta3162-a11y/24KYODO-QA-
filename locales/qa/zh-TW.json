@@ -45,6 +45,9 @@
     "option": {
       "title": "選項新增・解約方法"
     },
+    "optionRefund": {
+      "title": "選項的解約與退款"
+    },
     "corporate": {
       "title": "關於法人入會",
       "items": [
@@ -400,6 +403,9 @@
             "note": "6杯/天"
           }
         ]
+      },
+      "panelLink": {
+        "label": "查看解約與退款規則"
       }
     },
     "crowd": {
@@ -641,6 +647,32 @@
     "cameraPermission": {
       "closing": "拍攝大頭照時\n請務必允許相機權限",
       "closingHtml": "拍攝大頭照時<br>請務必<span class=\"guide-perm-em\">允許相機權限</span>"
+    },
+    "optionRefund": {
+      "noticeHtml": "<strong>選項費用原則上不予退還。</strong><br>忘記解約也無法退款。",
+      "introBullets": [
+        "可於 APP 中在當月最後一天之前辦理解約。",
+        "解約後至當月月底仍可使用。",
+        "活動期間自動簽約的選項，如不需要，也請在期限前解約。"
+      ],
+      "sections": [
+        {
+          "title": "例）12月1日解約",
+          "flowItems": [
+            {
+              "title": "12月",
+              "detail": "需支付費用（可使用至12月底）"
+            },
+            {
+              "title": "1月起",
+              "detail": "無需支付費用（無法使用）"
+            }
+          ]
+        }
+      ],
+      "panelLinkAfter": {
+        "label": "查看解約步驟"
+      }
     }
   }
 }

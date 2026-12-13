@@ -45,6 +45,9 @@
     "option": {
       "title": "Adding & Canceling Options"
     },
+    "optionRefund": {
+      "title": "Canceling Options & Refunds"
+    },
     "corporate": {
       "title": "Corporate Membership",
       "items": [
@@ -400,6 +403,9 @@
             "note": "6 cups/day"
           }
         ]
+      },
+      "panelLink": {
+        "label": "See cancellation & refund rules"
       }
     },
     "crowd": {
@@ -641,6 +647,32 @@
     "cameraPermission": {
       "closing": "When taking your profile photo\nplease be sure to allow camera access",
       "closingHtml": "When taking your profile photo<br>please be sure to <span class=\"guide-perm-em\">allow camera access</span>"
+    },
+    "optionRefund": {
+      "noticeHtml": "<strong>Option fees are generally non-refundable.</strong><br>Forgetting to cancel does not qualify for a refund.",
+      "introBullets": [
+        "You can cancel in the app up to the last day of the month.",
+        "You can keep using the option until the end of that month.",
+        "Options automatically signed up during a campaign also need to be canceled by the deadline if you don't want them."
+      ],
+      "sections": [
+        {
+          "title": "Example: canceling on December 1",
+          "flowItems": [
+            {
+              "title": "December",
+              "detail": "You are charged (you can use it until the end of December)"
+            },
+            {
+              "title": "January onward",
+              "detail": "No charge (you can no longer use it)"
+            }
+          ]
+        }
+      ],
+      "panelLinkAfter": {
+        "label": "See how to cancel"
+      }
     }
   }
 }

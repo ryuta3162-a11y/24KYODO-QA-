@@ -317,18 +317,6 @@ a { color: inherit; }
 .faq-answer { display: flex; gap: 10px; padding: 0 16px 16px; }
 .faq-answer p { margin: 0; white-space: pre-line; font-size: 14.5px; color: var(--ink-2); }
 
-/* pager */
-.pager { margin-top: 24px; display: grid; gap: 12px; }
-.pager-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.pager-link { display: flex; align-items: center; gap: 8px; padding: 12px; min-height: 64px; background: #fff; border-radius: 14px; box-shadow: var(--shadow); text-decoration: none; }
-.pager-link svg { color: var(--red); }
-.pager-link--next { justify-content: flex-end; text-align: right; }
-.pager-body { display: flex; flex-direction: column; min-width: 0; }
-.pager-body small { font-size: 11.5px; color: var(--ink-3); font-weight: 700; }
-.pager-body span { font-size: 13.5px; font-weight: 700; line-height: 1.4; }
-.pager-back { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; font-weight: 800; cursor: pointer; }
-.pager-back svg { color: var(--red); }
-
 /* motion */
 .motion-ready .reveal { opacity: 0; transform: translateY(10px); transition: opacity .45s ease, transform .45s ease; }
 .motion-ready .reveal.is-visible { opacity: 1; transform: none; }
@@ -400,14 +388,6 @@ body { word-break: auto-phrase; line-break: strict; overflow-wrap: break-word; }
   .phone { width: auto; }
 }
 
-/* 前へ／次へは狭い画面では縦に並べ、項目名が途中で折り返さないようにする */
-.pager-row { grid-template-columns: minmax(0, 1fr); }
-.pager-spacer { display: none; }
-.pager-link { min-width: 0; }
-.pager-link--next { justify-content: space-between; text-align: left; }
-.pager-link--next .pager-body { flex: 1; }
-.pager-link--prev .pager-body { flex: 1; }
-@media (min-width: 560px) { .pager-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .pager-spacer { display: block; } .pager-link--next { justify-content: flex-end; text-align: right; } }
 @media (max-width: 860px) { :root { --ph: clamp(190px, 35svh, 300px); } .text-link { margin-top: 2px; } }
 
 @media (max-width: 860px) { body[data-lang="en"], body[data-lang="zh-CN"], body[data-lang="zh-TW"], body[data-lang="ko"] { --ph: clamp(170px, 31svh, 300px); } }
@@ -415,3 +395,108 @@ body { word-break: auto-phrase; line-break: strict; overflow-wrap: break-word; }
 
 .route-tip, .card-text, .subtle, .flow-detail, .notice p { text-wrap: pretty; }
 .route-tip { text-wrap: balance; }
+
+
+/* ===== v3：立体カード・配色バランス・中央揃えの手順 ===== */
+:root {
+  --bg: #f1f2f5;
+  --line: #e6e8ed;
+  --edge: rgba(16, 24, 40, .06);
+  --shadow: 0 0 0 1px var(--edge), 0 1px 2px rgba(16,24,40,.05), 0 8px 20px -8px rgba(16,24,40,.14);
+  --shadow-lg: 0 0 0 1px var(--edge), 0 2px 4px rgba(16,24,40,.05), 0 16px 36px -12px rgba(16,24,40,.20);
+  --shadow-press: 0 0 0 1px var(--edge), 0 1px 1px rgba(16,24,40,.06);
+  --ink-btn: #3b4150;
+}
+body { background: var(--bg); }
+
+/* 一覧：1項目ずつ独立した立体カード */
+.topic-list { background: none; box-shadow: none; padding: 0; display: grid; gap: 12px; border-radius: 0; }
+.topic-list li + li { border-top: 0; }
+.topic-card {
+  min-height: 68px; padding: 12px 14px 12px 12px; gap: 14px; border-radius: 18px;
+  background: linear-gradient(180deg, #fff 0%, #fcfcfd 100%);
+  box-shadow: var(--shadow), inset 0 1px 0 #fff;
+  transition: transform .18s cubic-bezier(.2,.8,.2,1), box-shadow .18s, background .18s;
+  -webkit-tap-highlight-color: transparent;
+}
+.topic-card:hover { background: #fff; box-shadow: var(--shadow-lg), inset 0 1px 0 #fff; transform: translateY(-1px); }
+.topic-card:active { transform: scale(.985) translateY(1px); box-shadow: var(--shadow-press); background: #f8f9fb; }
+.topic-icon { width: 44px; height: 44px; border-radius: 14px; background: linear-gradient(145deg, #fff4f6, #ffe1e7); color: var(--red); box-shadow: inset 0 0 0 1px rgba(199,0,36,.10), 0 1px 2px rgba(199,0,36,.10); }
+.topic-icon svg { width: 22px; height: 22px; }
+.topic-title { font-size: 15.5px; font-weight: 700; letter-spacing: .01em; }
+.topic-chevron { width: 28px; height: 28px; padding: 6px; border-radius: 50%; background: #f1f2f5; color: #7b8190; transition: background .18s, color .18s, transform .18s; }
+.topic-card:hover .topic-chevron { background: var(--red-soft); color: var(--red); transform: translateX(2px); }
+.topic-card.is-active { background: #fff; box-shadow: 0 0 0 1.5px var(--red), 0 8px 20px -8px rgba(199,0,36,.35); }
+.topic-card.is-active .topic-icon { background: var(--red); color: #fff; box-shadow: 0 4px 10px rgba(199,0,36,.30); }
+.topic-card.is-active .topic-title { color: var(--ink); }
+.topic-card.is-active .topic-chevron { background: var(--red); color: #fff; }
+
+/* 詳細：戻るボタンはミニマルに */
+.detail-bar { background: rgba(241,242,245,.9); }
+.back-button { height: 36px; padding: 0 14px 0 8px; border: 0; background: #fff; box-shadow: var(--shadow); font-size: 13.5px; font-weight: 700; color: var(--ink); transition: transform .15s, box-shadow .15s; }
+.back-button:active { transform: scale(.97); box-shadow: var(--shadow-press); }
+.back-button svg { width: 18px; height: 18px; color: var(--ink-btn); }
+.detail-title { font-size: 16px; letter-spacing: .01em; }
+
+/* カード類の共通質感 */
+.info-card, .route-card, .price-card, .trainer-card, .faq-item, .notice { box-shadow: var(--shadow); }
+.step-carousel { border-radius: 22px; box-shadow: var(--shadow-lg); background: linear-gradient(180deg, #fff, #fdfdfe); }
+
+/* 手順：中央揃え＋余白。赤は進捗と現在地だけに */
+.step-copy { align-items: center; text-align: center; }
+.step-title { text-wrap: balance; }
+.step-text { color: var(--ink-2); }
+.step-progress { height: 4px; background: #eceef2; }
+.step-counter { color: var(--ink-3); }
+.step-counter b { color: var(--ink); }
+.field-box { background: #f5f6f8; text-align: center; }
+.field-chips { justify-content: center; }
+.field-chips li { box-shadow: 0 1px 1px rgba(16,24,40,.05); }
+.permission-note { justify-content: center; text-align: left; }
+.action-link--center { align-self: center; }
+.steps-block .action-link--center { margin: 4px auto 0; }
+.step-controls { align-items: center; }
+.step-arrow {
+  width: 42px; height: 42px; background: #fff; color: var(--ink-btn); border: 1px solid #dfe2e8;
+  box-shadow: 0 1px 2px rgba(16,24,40,.06), 0 4px 10px -4px rgba(16,24,40,.14); transition: transform .15s, box-shadow .15s, background .15s, border-color .15s;
+}
+.step-arrow:hover:not(:disabled) { background: #f8f9fb; border-color: #cfd3db; }
+.step-arrow:active:not(:disabled) { transform: scale(.94); box-shadow: 0 1px 1px rgba(16,24,40,.08); }
+.step-arrow:disabled { background: #f6f7f9; color: #c3c7d0; border-color: #eceef2; box-shadow: none; }
+.step-arrow svg { width: 20px; height: 20px; stroke-width: 2.2; }
+.step-dot { width: 24px; height: 24px; background: #fff; border: 1px solid #e1e4ea; color: #8a909c; font-size: 11.5px; }
+.step-dot.is-done { background: #f1f2f5; border-color: #e1e4ea; color: #5b6170; }
+.step-dot.is-active { background: var(--red); border-color: var(--red); color: #fff; transform: none; box-shadow: 0 3px 8px rgba(199,0,36,.28); }
+
+@media (max-width: 860px) {
+  :root { --ph: clamp(190px, 33svh, 300px); }
+  .guide-shell { padding-top: 24px; }
+  body.view-detail .guide-shell { padding-top: 6px; }
+  .detail-bar { padding: 10px 12px 8px; margin-bottom: 8px; }
+  .step-slide { padding: 10px 16px 2px; gap: 20px; }
+  .step-copy { gap: 8px; }
+  .step-topbar { padding: 14px 18px 0; }
+  .step-controls { padding: 8px 16px 14px; }
+}
+@media (min-width: 700px) {
+  .step-copy { align-items: flex-start; text-align: left; }
+  .field-chips { justify-content: flex-start; }
+  .field-box { text-align: left; }
+  .permission-note { justify-content: flex-start; }
+}
+@media (min-width: 861px) {
+  .guide-shell { padding-top: 28px; }
+  .topic-nav { position: sticky; top: 20px; }
+  .topic-list { gap: 10px; }
+  .topic-card { min-height: 60px; padding: 10px 12px 10px 10px; }
+  .topic-icon { width: 38px; height: 38px; border-radius: 12px; }
+  .topic-icon svg { width: 20px; height: 20px; }
+  .topic-title { font-size: 14.5px; }
+}
+body:not([data-lang="ja"]) .topic-title { font-size: 14.5px; }
+
+@media (max-width: 860px) {
+  :root { --ph: clamp(180px, 31svh, 300px); }
+  .step-slide { gap: 18px; }
+  body:not([data-lang="ja"]) { --ph: clamp(160px, 26svh, 300px); }
+}

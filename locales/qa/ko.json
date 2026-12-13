@@ -45,6 +45,9 @@
     "option": {
       "title": "옵션 추가・해지 방법"
     },
+    "optionRefund": {
+      "title": "옵션 해지・환불 안내"
+    },
     "corporate": {
       "title": "법인 입회 안내",
       "items": [
@@ -400,6 +403,9 @@
             "note": "6잔/1일"
           }
         ]
+      },
+      "panelLink": {
+        "label": "해지・환불 규칙 보기"
       }
     },
     "crowd": {
@@ -641,6 +647,32 @@
     "cameraPermission": {
       "closing": "얼굴 사진 촬영 시\n반드시 카메라 권한을 허용해 주세요",
       "closingHtml": "얼굴 사진 촬영 시<br>반드시 <span class=\"guide-perm-em\">카메라 권한을 허용</span>해 주세요"
+    },
+    "optionRefund": {
+      "noticeHtml": "<strong>옵션 요금은 원칙적으로 환불되지 않습니다.</strong><br>해지를 잊은 경우에도 환불되지 않습니다.",
+      "introBullets": [
+        "해지는 앱에서 당월 말일까지 신청할 수 있습니다.",
+        "해지 후에도 월말까지 이용하실 수 있습니다.",
+        "캠페인으로 자동 가입된 옵션도 필요하지 않다면 기한 내에 해지해야 합니다."
+      ],
+      "sections": [
+        {
+          "title": "예) 12월 1일에 해지한 경우",
+          "flowItems": [
+            {
+              "title": "12월",
+              "detail": "요금이 발생합니다（12월 말까지 이용 가능）"
+            },
+            {
+              "title": "1월 이후",
+              "detail": "요금이 발생하지 않습니다（이용 불가）"
+            }
+          ]
+        }
+      ],
+      "panelLinkAfter": {
+        "label": "해지 방법 보기"
+      }
     }
   }
 }
