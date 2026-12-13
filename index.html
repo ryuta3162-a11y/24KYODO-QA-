@@ -6,58 +6,69 @@
   <meta name="theme-color" content="#c70024">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
-  <meta name="description" content="JOYFIT24経堂の会員向けQ&A・各種手続きガイド">
+  <meta name="description" content="JOYFIT24経堂の会員向けご利用ガイド。アプリの登録・操作方法や各種お手続きを分かりやすくまとめています。">
   <title>JOYFIT24経堂 ご利用ガイド</title>
-  <link rel="preload" as="image" href="images/app-guide/07-member-search.webp" fetchpriority="high">
+  <link rel="icon" type="image/png" href="joyfit_logo.png">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-  <a class="skip-link" href="#guide-content">本文へ移動</a>
-  <main>
-    <section class="guide-top" aria-labelledby="page-title">
-      <div class="top-inner">
-        <div class="top-tools">
-          <div class="lang-switcher" id="lang-switcher">
-            <button class="lang-toggle" id="lang-toggle" type="button" aria-haspopup="listbox" aria-expanded="false">
-              <span aria-hidden="true">🌐</span><span id="lang-current">日本語</span><span aria-hidden="true">⌄</span>
-            </button>
-            <div class="lang-menu" id="lang-menu" role="listbox" aria-label="Language">
-              <button type="button" data-lang="ja" role="option">日本語</button>
-              <button type="button" data-lang="en" role="option">English</button>
-              <button type="button" data-lang="zh-CN" role="option">简体中文</button>
-              <button type="button" data-lang="zh-TW" role="option">繁體中文</button>
-              <button type="button" data-lang="ko" role="option">한국어</button>
-            </div>
+<body class="view-list">
+  <a class="skip-link" id="skip-link" href="#guide-content">本文へ移動</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <a class="brand" href="./" id="brand-home">
+          <img class="brand-logo" src="joyfit_logo.png" alt="JOYFIT24" width="96" height="26">
+          <span class="brand-eyebrow" id="hdr-eyebrow">KYODO</span>
+        </a>
+        <div class="lang-switcher" id="lang-switcher">
+          <button class="lang-toggle" id="lang-toggle" type="button" aria-haspopup="listbox" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
+            <span id="lang-current">日本語</span>
+            <svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="lang-menu" id="lang-menu" role="listbox" aria-label="Language">
+            <button type="button" data-lang="ja" role="option">日本語</button>
+            <button type="button" data-lang="en" role="option">English</button>
+            <button type="button" data-lang="zh-CN" role="option">简体中文</button>
+            <button type="button" data-lang="zh-TW" role="option">繁體中文</button>
+            <button type="button" data-lang="ko" role="option">한국어</button>
           </div>
         </div>
-        <h1 id="page-title">Q&amp;A</h1>
-        <label class="search-box" for="guide-search">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4 4"></path></svg>
-          <input id="guide-search" type="search" placeholder="キーワードで検索" autocomplete="off">
-          <button id="clear-search" class="clear-search" type="button" aria-label="検索をクリア">×</button>
-        </label>
       </div>
-    </section>
+      <h1 id="page-title">ご利用ガイド</h1>
+      <p class="header-lead" id="hdr-lead">アプリの操作や各種お手続きの方法を、項目ごとにまとめています。知りたい項目をお選びください。</p>
+    </div>
+  </header>
 
-    <section class="guide-shell">
-      <section class="category-rail" aria-label="カテゴリ">
-        <div class="rail-head">
-          <span>項目を選択してください</span><span><b id="category-count">11</b>項目</span>
-        </div>
-        <nav id="category-nav" class="category-nav"></nav>
-      </section>
-
-      <div id="guide-content" class="content-column" tabindex="-1">
-        <div id="search-status" class="search-status" aria-live="polite"></div>
-        <div id="empty-state" class="empty-state" hidden>
-          <span class="empty-icon">?</span>
-          <h2>該当する項目が見つかりませんでした</h2>
-          <p>言葉を短くするか、カテゴリから探してください。</p>
-        </div>
-        <article id="guide-panel" class="guide-panel"></article>
+  <main class="guide-shell">
+    <nav class="topic-nav" id="topic-nav" aria-labelledby="topic-nav-title">
+      <div class="topic-nav-head">
+        <h2 id="topic-nav-title">項目一覧</h2>
+        <span class="topic-count"><b id="topic-count">11</b><span id="topic-count-label">項目</span></span>
       </div>
-    </section>
+      <div id="topic-groups"></div>
+    </nav>
+
+    <div id="guide-content" class="content-column" tabindex="-1">
+      <div class="detail-bar" id="detail-bar">
+        <button type="button" class="back-button" id="back-button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+          <span id="back-label">項目一覧に戻る</span>
+        </button>
+      </div>
+      <article id="guide-panel" class="guide-panel" aria-live="polite"></article>
+      <nav class="pager" id="pager"></nav>
+    </div>
   </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-links-title" id="footer-links-title">関連リンク</p>
+      <div class="footer-links" id="footer-links"></div>
+      <img class="footer-logo" src="joyfit_logo.png" alt="JOYFIT" width="120" height="32" loading="lazy">
+      <p class="footer-copy">JOYFIT24 経堂</p>
+    </div>
+  </footer>
 
   <script src="locales.bundle.js"></script>
   <script src="i18n.js"></script>
@@ -65,6 +76,7 @@
   <script src="qa-content.js"></script>
   <script src="app-guide.js"></script>
   <script src="qa-i18n.js"></script>
+  <script src="qa-guide-meta.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

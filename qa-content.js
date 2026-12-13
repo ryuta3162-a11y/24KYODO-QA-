@@ -8,7 +8,7 @@ var QA_MASTER = {
     {
       id: 'app',
       number: '01',
-      title: 'JOYFITAPP登録方法',
+      title: 'JOYFITアプリの登録方法',
       visualGuide: 'appRegistration',
       items: [],
       links: []
@@ -16,7 +16,7 @@ var QA_MASTER = {
     {
       id: 'crowd',
       number: '02',
-      title: 'APP混雑状況の確認',
+      title: 'アプリで混雑状況を確認',
       visualGuide: 'crowdStatus',
       items: [],
       links: []
@@ -32,7 +32,7 @@ var QA_MASTER = {
     {
       id: 'card',
       number: '04',
-      title: 'クレジットカード変更・休会方法',
+      title: 'クレジットカード変更・休会',
       visualGuide: 'creditCard',
       items: [],
       links: []
@@ -40,7 +40,7 @@ var QA_MASTER = {
     {
       id: 'option',
       number: '05',
-      title: 'オプション追加・解約方法',
+      title: 'オプションの追加・解約',
       visualGuide: 'optionMenu',
       items: [],
       links: []
@@ -53,7 +53,7 @@ var QA_MASTER = {
       items: [
         {
           q: '法人会員はキャンペーン併用可能ですか？',
-          a: 'キャンペーンと法人会員の併用はできません\nキャンペーンで入会を希望される場合は\n通常会員として入会をお願い致します'
+          a: 'キャンペーンと法人会員の併用はできません。\nキャンペーンでのご入会を希望される場合は、通常会員としてご入会ください。'
         }
       ],
       links: []
@@ -77,7 +77,7 @@ var QA_MASTER = {
     {
       id: 'unpaid',
       number: '09',
-      title: '未納金について',
+      title: '未納金のお支払い',
       visualGuide: 'unpaidPayment',
       items: [],
       links: []
