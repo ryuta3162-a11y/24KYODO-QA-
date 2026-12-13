@@ -241,7 +241,7 @@ var APP_CORPORATE_SECTION = {
         {
           num: '2',
           title: 'プロモーションコードを入力',
-          textHtml: 'コードを入力して「次へ」をタップ。以降は通常の入会と同じです。',
+          textHtml: '12桁のコードを入力して「次へ」をタップ',
           closing: GUIDE_CAMERA_PERMISSION.closing,
           closingHtml: GUIDE_CAMERA_PERMISSION.closingHtml,
           closingPermission: GUIDE_CAMERA_PERMISSION.closingPermission,
